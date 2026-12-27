@@ -1,0 +1,41 @@
+/* Quy ước màu: nền #F3F8F6, biển đậm #0C3B44, xanh biển #17616A, nắng #E9B65A. Bố cục nằm ngay trong các file parts/. */
+:root{--hdr-h:96px}
+vb-if,vb-for{display:contents}vb-if[hidden]{display:none!important}
+#vby{font-family:'Be Vietnam Pro',sans-serif;font-size:16px;line-height:1.7;font-variant-numeric:lining-nums;color:#17353A;background:#F3F8F6;overflow-x:clip}
+.hdr{box-sizing:border-box}.hdr-logo{height:76px}
+.admin-bar .hdr{top:32px!important}
+@media (max-width:782px){.admin-bar .hdr{top:46px!important}}
+button:disabled{cursor:default!important}
+body{margin:0;background:#F3F8F6}
+a{color:#17616A}a:hover{color:#0C3B44}
+section[id]{scroll-margin-top:90px}#services{scroll-margin-top:20px}
+[data-lang="vi"] [lang="en"],[data-lang="en"] [lang="vi"]{display:none}
+[data-lang] button,[data-lang] input,[data-lang] select{font:inherit}
+[data-lang] :focus-visible{outline:3px solid #E9B65A;outline-offset:3px}
+.onlysm{display:none!important}
+.rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.chan{transition:border-color .2s}.chan:hover{border-color:#E9B65A!important}
+.zoom{transition:transform .7s ease}.zoom:hover{transform:scale(1.04)}
+.navl{color:#fff;text-decoration:none}.navl:hover{color:#F3D08F}
+.btn{transition:background-color .2s}.sun:hover{background:#F2C878!important}.sea:hover{background:#0C3B44!important}
+@media (max-width:1240px){.onlylg{display:none!important}.onlysm{display:flex!important}}
+@media (max-width:720px){.hero{min-height:680px!important}.bar{margin-top:-70px!important}.arrow{display:none!important}.pad{padding-top:72px!important;padding-bottom:72px!important}#rooms.pad{padding-bottom:116px!important}.tile{flex-basis:72%!important}.facts{gap:20px!important}.tall{aspect-ratio:4/3!important;min-height:0!important}}
+.bk{flex:none}
+@media (max-width:600px){.bk{display:none!important}}
+.navl[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+@media (max-width:900px){.stick{position:static!important}.gal{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important}.gal>:first-child{grid-column:1/-1!important;grid-row:auto!important;aspect-ratio:4/3}.gal>*{aspect-ratio:1}.flip>:first-child{order:0!important}}
+@media (prefers-reduced-motion:reduce){.zoom{transition:none}}
+/* điện thoại: thanh đầu trang gọn như bản di động đã duyệt */
+@media (max-width:720px){:root{--hdr-h:72px}.hdr-logo{height:58px}}
+/* bài viết soạn trong WordPress */
+.vby-post{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:700px;margin:0 auto;padding:48px 24px 0;font-size:18px;line-height:1.8;color:#2A464B}
+.vby-post>*{margin:0}
+.vby-post h2,.vby-post h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.14;color:#0C3B44;text-wrap:balance}
+.vby-post h2{font-size:38px;margin-top:18px}.vby-post h3{font-size:30px;margin-top:10px}
+.vby-post img{max-width:100%;height:auto;border-radius:4px;display:block}
+.vby-post figure{margin:0}.vby-post figcaption{margin-top:8px;font-size:15px;color:#41595E}
+.vby-post .alignwide,.vby-post .wp-block-gallery,.vby-post .wp-block-columns{width:min(1000px,calc(100vw - 32px));margin:14px 0 14px 50%;transform:translateX(-50%)}
+.vby-post .wp-block-columns img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.vby-post blockquote{padding:0;border:0;font-family:'Patrick Hand',cursive;font-size:34px;line-height:1.35;color:#17616A;text-align:center;text-wrap:balance}.vby-post blockquote p{margin:0}
+.vby-post ul,.vby-post ol{padding-left:24px}
+.vby-skip{position:absolute;left:-9999px;top:8px;z-index:99;padding:12px 18px;background:#fff;color:#0C3B44;border-radius:4px}.vby-skip:focus{left:8px}

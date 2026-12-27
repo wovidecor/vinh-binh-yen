@@ -1,0 +1,14 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": { "title": "Vịnh Bình Yên – bản xem thử", "author": "wovidecor" },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "login": true,
+  "steps": [
+    { "step": "setSiteOptions", "options": { "blogname": "Vịnh Bình Yên Homestay", "timezone_string": "Asia/Ho_Chi_Minh" } },
+    { "step": "installPlugin", "pluginData": { "resource": "url", "url": "https://raw.githubusercontent.com/wovidecor/vinh-binh-yen/main/dist/vby-booking.zip" }, "options": { "activate": true } },
+    { "step": "installTheme", "themeData": { "resource": "url", "url": "https://raw.githubusercontent.com/wovidecor/vinh-binh-yen/main/dist/vinh-binh-yen.zip" }, "options": { "activate": true } },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; vby_seed(); vby_set_opt( 'coupons', array( array( 'code' => 'BINHYEN10', 'type' => 'percent', 'value' => 10, 'from' => '', 'to' => '', 'min' => 1, 'max' => 0, 'on' => 1 ) ) ); vby_set_opt( 'blocks', array( array( 'room' => 'vip', 'from' => vby_add_days( vby_today(), 20 ), 'to' => vby_add_days( vby_today(), 23 ), 'note' => 'Ngày khóa mẫu trong bản xem thử' ) ) );" }
+  ]
+}
