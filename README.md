@@ -2,7 +2,7 @@
 
 Website WordPress của homestay Vịnh Bình Yên (Thôn Vịnh Hòa, phường Sông Cầu, tỉnh Đắk Lắk). Song ngữ Việt – Anh, có đặt phòng trực tiếp.
 
-**[Mở bản xem thử](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wovidecor/vinh-binh-yen/main/preview/blueprint.json)**: chạy WordPress ngay trong trình duyệt, không cần cài đặt. Bản này không gửi email và tự xóa dữ liệu khi đóng.
+**[Mở bản xem thử](https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/wovidecor/vinh-binh-yen/main/preview/blueprint.json)**: chạy WordPress ngay trong trình duyệt, không cần cài đặt. Bản này không gửi email và tự xóa dữ liệu khi đóng.
 
 | Thư mục | Nội dung |
 |---|---|
