@@ -39,3 +39,29 @@ section[id]{scroll-margin-top:90px}#services{scroll-margin-top:20px}
 .vby-post blockquote{padding:0;border:0;font-family:'Patrick Hand',cursive;font-size:34px;line-height:1.35;color:#17616A;text-align:center;text-wrap:balance}.vby-post blockquote p{margin:0}
 .vby-post ul,.vby-post ol{padding-left:24px}
 .vby-skip{position:absolute;left:-9999px;top:8px;z-index:99;padding:12px 18px;background:#fff;color:#0C3B44;border-radius:4px}.vby-skip:focus{left:8px}
+/* bộ ảnh phòng */
+.vby-can-open{cursor:zoom-in}
+.vby-more{margin-top:28px}
+.vby-more-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-bottom:14px}
+.vby-more-head h2{margin:0;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;line-height:1.2;color:#0C3B44}
+.vby-more-nav{display:flex;align-items:center;gap:8px}
+.vby-more button{border:0;padding:0;background:none;color:inherit;cursor:pointer}
+.vby-more .vby-all{min-height:44px;padding:0 12px;color:#17616A;font-weight:500;text-decoration:underline;text-underline-offset:5px}.vby-more .vby-all:hover{color:#0C3B44}
+.vby-more .vby-rail-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid #17616A;border-radius:50%;color:#17616A}.vby-more .vby-rail-btn:hover:enabled{background:#17616A;color:#fff}.vby-more .vby-rail-btn:disabled{opacity:.35}
+.vby-strip{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.vby-more .vby-strip button{flex:none;height:170px;border-radius:4px;overflow:hidden;scroll-snap-align:start;cursor:zoom-in}
+.vby-strip button:focus-visible{outline-offset:-3px}
+.vby-strip img{display:block;height:100%;width:auto;transition:transform .5s ease}.vby-strip button:hover img{transform:scale(1.04)}
+.vby-view{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#06242A;color:#fff;overflow:hidden}
+.vby-view::backdrop{background:#06242A}
+.vby-track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0!important}.vby-track::-webkit-scrollbar{display:none}
+.vby-track figure{flex:none;box-sizing:border-box;width:100%;height:100%;margin:0;padding:64px 88px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;scroll-snap-align:start;scroll-snap-stop:always}
+.vby-track img{min-height:0;max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;user-select:none}
+.vby-track img:not([src]){visibility:hidden}
+.vby-track figcaption{flex:none;font-size:16px;line-height:1.5;text-align:center;color:#DCEBE8}
+.vby-count{position:absolute;top:18px;left:24px;margin:0;font-size:15px;line-height:28px;color:#DCEBE8}.vby-count b{font-weight:600;color:#fff}
+.vby-view button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#fff}.vby-view button:hover:enabled{background:rgba(255,255,255,.16)}.vby-view button:disabled{opacity:.25}
+.vby-x{top:8px;right:16px}.vby-step{top:50%;margin-top:-24px}.vby-prev{left:20px}.vby-next{right:20px}
+@media (max-width:720px){.vby-more-head h2{font-size:28px}.vby-more .vby-rail-btn{display:none}.vby-more .vby-all{padding:0}.vby-more .vby-strip{margin-right:calc(-1*clamp(16px,3vw,40px));padding-right:16px}.vby-more .vby-strip button{height:150px}
+.vby-track figure{padding:60px 0 84px}.vby-track img{border-radius:0}.vby-track figcaption{padding:0 20px}.vby-step{top:auto;bottom:16px;margin:0}.vby-prev{left:16px}.vby-next{right:16px}}
+@media (prefers-reduced-motion:reduce){.vby-strip img{transition:none}}

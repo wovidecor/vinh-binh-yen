@@ -7,9 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VBY_THEME_VERSION', '1.0.0' );
+define( 'VBY_THEME_VERSION', '1.1.0' );
 
 require get_template_directory() . '/inc/fallback.php';
+require get_template_directory() . '/inc/gallery.php';
 require get_template_directory() . '/inc/posts.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/setup.php';
@@ -70,6 +71,9 @@ add_action(
 		$slug = vby_page_slug();
 		if ( 'dat-phong' === $slug ) {
 			wp_enqueue_script( 'vby-booking', vby_asset( 'js/booking.js' ), array( 'vby-site' ), VBY_THEME_VERSION, true );
+		}
+		if ( vby_detail_room() ) {
+			wp_enqueue_script( 'vby-gallery', vby_asset( 'js/gallery.js' ), array(), VBY_THEME_VERSION, true );
 		}
 		$ready = function_exists( 'vby_busy' );
 		$data  = array(
