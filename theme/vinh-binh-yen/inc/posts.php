@@ -28,7 +28,7 @@ function vby_post_cat( $id ) {
 }
 /** Bài mới có tiêu đề và tóm tắt, chưa có nội dung: hiện thẻ nhưng chưa cho bấm vào. */
 function vby_post_ready( $id ) {
-	return '' !== trim( (string) get_post_field( 'post_content', $id ) );
+	return '' !== trim( (string) ( vby_is_en() ? get_post_meta( $id, '_vby_content_en', true ) : get_post_field( 'post_content', $id ) ) );
 }
 function vby_post_img( $id, $style, $class = '' ) {
 	$src = get_the_post_thumbnail_url( $id, 'large' );
@@ -48,7 +48,11 @@ function vby_post_soon( $id ) {
 	return vby_post_ready( $id ) ? '' : ' · ' . vby_t( 'sắp đăng', 'coming soon' );
 }
 function vby_post_ids( $n, $not = array() ) {
-	return get_posts( array( 'posts_per_page' => $n, 'fields' => 'ids', 'post__not_in' => $not ) );
+	$q = array( 'posts_per_page' => $n, 'fields' => 'ids', 'post__not_in' => $not );
+	if ( vby_is_en() ) { // Bản tiếng Anh chỉ liệt kê bài đã có tiêu đề tiếng Anh.
+		$q['meta_query'] = array( array( 'key' => '_vby_title_en', 'value' => '', 'compare' => '!=' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	}
+	return get_posts( $q );
 }
 /** Bài nhật ký mới nhất, dùng cho nút "Đọc bài viết". */
 function vby_story_url() {
@@ -127,7 +131,7 @@ function vby_posts_next( $not ) {
 add_action(
 	'add_meta_boxes_post',
 	function () {
-		add_meta_box( 'vby-en', 'Bản tiếng Anh (để trống thì khách đọc bản tiếng Việt)', 'vby_en_box', 'post', 'normal', 'high' );
+		add_meta_box( 'vby-en', 'Bản tiếng Anh (có tiêu đề và nội dung thì bài mới xuất hiện ở /en/)', 'vby_en_box', 'post', 'normal', 'high' );
 	}
 );
 function vby_en_box( $post ) {

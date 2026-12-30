@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 $vby_solid = in_array( vby_page_slug(), array( 'phong-don', 'phong-vip', 'phong-dorm', 'dat-phong', 'khac' ), true ) || ! is_page();
 ?><!doctype html>
-<html lang="vi">
+<html lang="<?php echo vby_is_en() ? 'en' : 'vi'; ?>">
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,6 @@ $vby_solid = in_array( vby_page_slug(), array( 'phong-don', 'phong-vip', 'phong-
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <div id="vby" data-lang="vi" data-b='{"data-lang":"{{lang}}"}'>
-<script>if(document.documentElement.lang==='en')document.getElementById('vby').dataset.lang='en'</script>
 <?php
 if ( ! is_front_page() ) {
 	ob_start();

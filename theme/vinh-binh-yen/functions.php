@@ -7,10 +7,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VBY_THEME_VERSION', '1.1.0' );
+define( 'VBY_THEME_VERSION', '1.2.0' );
 
 require get_template_directory() . '/inc/fallback.php';
 require get_template_directory() . '/inc/gallery.php';
+require get_template_directory() . '/inc/english.php';
 require get_template_directory() . '/inc/posts.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/setup.php';
@@ -92,14 +93,6 @@ add_action(
 	20
 );
 
-/** Chọn ngôn ngữ trước khi trang hiện ra, để không bị nháy chữ. */
-add_action(
-	'wp_head',
-	function () {
-		echo "<script>(function(){try{var q=new URLSearchParams(location.search).get('lang'),s=q==='en'||q==='vi'?q:localStorage.getItem('vby-lang');if(s==='en')document.documentElement.lang='en';if(q)localStorage.setItem('vby-lang',s)}catch(e){}})()</script>\n";
-	},
-	1
-);
 add_filter(
 	'wp_resource_hints',
 	function ( $urls, $type ) {

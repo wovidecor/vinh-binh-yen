@@ -42,3 +42,9 @@ Có thể dán thêm lịch `.ics` của Airbnb, Booking.com, Agoda ở cùng tr
 - **Lịch các kênh:** nối lịch và khóa ngày bằng tay.
 
 Bài viết ở mục Khám phá là bài viết thường của WordPress.
+
+## Bản tiếng Anh và SEO
+
+- Mỗi trang có địa chỉ tiếng Anh riêng: `/en/`, `/en/rooms/`, `/en/vinh-hoa-beach/`... Danh sách, tiêu đề và mô tả hiện trên Google nằm ở `theme/vinh-binh-yen/inc/english.php`.
+- Bài viết có đủ tiêu đề và nội dung tiếng Anh sẽ tự có trang ở `/en/journal/`.
+- Sơ đồ trang để gửi Google Search Console: `/wp-sitemap.xml` (đã gồm các trang tiếng Anh).

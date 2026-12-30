@@ -5,7 +5,6 @@ const CFG = window.VBY;
 const VND = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 const P = (r, k) => VND(CFG.prices[r][k]) + '₫', K = (r, k) => VND(CFG.prices[r][k] / 1000) + 'k', U = (r, k) => '$' + CFG.prices[r][k + '_en'];
 CFG.lang = document.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'vi';
-CFG.keepLang = (l) => { CFG.lang = l; document.documentElement.lang = l; try { localStorage.setItem('vby-lang', l); } catch (e) {} };
 
 class Site extends VBYComponent {
 constructor(p) {
@@ -51,8 +50,8 @@ links(type, a, b, adults) {
 const LIST = { don1: '1486701271578265084', don2: '1609850771156206026', don3: '1839201684700243826', dorm: '1486710686489994852', vip1: '1493531191858251364', vip2: '1486715578028808991' };
 const ok = a && b && a < b, u = type === 'vip' ? 'vip' + this.state.vip : type === 'dorm' ? 'dorm' : (ok && this.stay('single', a, b).unit) || 'don3';
 return [
-{ name: 'Airbnb', color: '#C23350', icon: 'M3 9.5L10 3l7 6.5M5 8v9h10V8M8.5 17v-5h3v5', href: 'https://www.airbnb.com.vn/rooms/' + LIST[u] + (ok ? '?check_in=' + a + '&check_out=' + b + '&adults=' + adults : '') },
-{ name: 'Booking.com', color: '#1C56B0', icon: 'M2 16V5M2 13h16v3M18 13v-2a3 3 0 0 0-3-3H8v5M5 10h.01', href: 'https://www.booking.com/hotel/vn/vinh-binh-yen-homestay-song-cau.vi.html' + (ok ? '?checkin=' + a + '&checkout=' + b + '&group_adults=' + adults + '&no_rooms=1' : '') },
+{ name: 'Airbnb', color: '#C23350', icon: 'M3 9.5L10 3l7 6.5M5 8v9h10V8M8.5 17v-5h3v5', href: 'https://www.airbnb.com' + (CFG.lang === 'en' ? '' : '.vn') + '/rooms/' + LIST[u] + (ok ? '?check_in=' + a + '&check_out=' + b + '&adults=' + adults : '') },
+{ name: 'Booking.com', color: '#1C56B0', icon: 'M2 16V5M2 13h16v3M18 13v-2a3 3 0 0 0-3-3H8v5M5 10h.01', href: 'https://www.booking.com/hotel/vn/vinh-binh-yen-homestay-song-cau' + (CFG.lang === 'en' ? '' : '.vi') + '.html' + (ok ? '?checkin=' + a + '&checkout=' + b + '&group_adults=' + adults + '&no_rooms=1' : '') },
 { name: 'Agoda', color: '#7440AD', icon: 'M3 7h14v10H3zM7 7V4h6v3M7 7v10M13 7v10', href: 'https://www.agoda.com/vinh-binh-yen-homestay-vinh-hoa-bay/hotel/song-cau-vn.html' + (ok ? '?checkIn=' + a + '&los=' + this.nights(a, b).length + '&adults=' + adults + '&rooms=1' : '') }];
 }
 pickDay(d) {
@@ -98,6 +97,9 @@ const faqs = en ? [
 ['How do booking and cancellation work?', 'Check live dates on this site, then place a 50% deposit to hold your room. Free rescheduling or cancellation is available up to 5 days prior.'],
 ['What is the difference between VIP 1-bed and 2-bed?', 'Both use our spacious VIP Room. The 1-bed setup (1.8m King bed for 2 adults and 1 baby under 3) is ' + U('vip1', 'day') + '/night; the 2-bed setup (up to 4 adults and 1 baby under 3) is ' + U('vip2', 'day') + '/night.'],
 ...(CFG.page === 'hoi-dap' ? [
+['How do I get to Vinh Hoa Beach from Quy Nhon?', 'Vinh Hoa is about 45 km south of Quy Nhon. Take a taxi, hire a car or ride a scooter down highway QL1A, then turn toward Vinh Hoa Beach (about 3 km). We can arrange a pick-up.'],
+['When is the best time to visit Vinh Hoa Beach?', 'February to April is usually dry with calm water. It is sunny and hot until September, and October to December is the rainy season.'],
+['Is the dorm shared with other travellers?', 'No. The dorm is rented as a whole room, so it is private to your group.'],
 ['Who welcomes us and hands over the key?', 'Our housekeeper welcomes you and gives you the key at check-in.'],
 ['Can we cook at the homestay?', 'Yes. The market is very close, so you can shop and cook in the shared kitchen.'],
 ['Is there an ATM nearby?', 'Not in the village. The nearest ATM and clinic are in Song Cau, about 5 km away. A grocery shop is 100 m from the house.'],
@@ -119,7 +121,6 @@ const faqs = en ? [
 const hello = L('Xin chào! Tôi là trợ lý AI của Vịnh Bình Yên. Bạn cần hỏi về Phòng Đơn 1m6, Phòng VIP (1 hoặc 2 giường), Phòng Dorm hay thuê xe?', 'Hello! I am the AI assistant for Vinh Binh Yen. Ask me about our Single Room, VIP Room (1 or 2 beds), Dorm Room, or rentals!');
 return {
 lang: s.lang, isVi: !en, isEn: en, viLine: en ? 'none' : 'underline', enLine: en ? 'underline' : 'none',
-setVi: () => { CFG.keepLang('vi'); this.setState({ lang: 'vi', banner: '' }); }, setEn: () => { CFG.keepLang('en'); this.setState({ lang: 'en', banner: '' }); },
 headBg: s.scrolled || s.menu ? '#0C3B44' : 'rgba(12,59,68,0)', menu: s.menu, toggleMenu: () => this.setState({ menu: !s.menu }),
 heroRef: this.setHero, bayRef: this.setBay, railRef: this.setRail, logRef: this.setLog,
 railPrev: () => this.slide(-1), railNext: () => this.slide(1),
