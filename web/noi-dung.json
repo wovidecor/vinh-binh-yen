@@ -1,0 +1,10 @@
+{
+  "diaChiWeb": "https://vinhbinhyen.com",
+  "dienThoai": "0987468464",
+  "gia": {
+    "single": { "day": 450000, "end": 550000, "day_en": 18, "end_en": 22 },
+    "vip1": { "day": 1250000, "end": 1250000, "day_en": 50, "end_en": 50 },
+    "vip2": { "day": 1450000, "end": 1450000, "day_en": 58, "end_en": 58 },
+    "dorm": { "day": 950000, "end": 1050000, "day_en": 38, "end_en": 42 }
+  }
+}

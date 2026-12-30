@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "vinh-binh-yen",
+	"main": "may-chu/index.js",
+	"compatibility_date": "2026-12-01",
+	"build": { "command": "node dung-web.mjs" },
+	"assets": {
+		"directory": "./public",
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash",
+		"run_worker_first": ["/api/*", "/don", "/lich/*"]
+	},
+	// Cơ sở dữ liệu đơn đặt phòng. Cloudflare tự tạo ở lần đưa web lên đầu tiên.
+	"d1_databases": [{ "binding": "DB", "database_name": "vinh-binh-yen" }],
+	"send_email": [{ "name": "EMAIL" }],
+	"triggers": { "crons": ["*/15 * * * *"] },
+	"observability": { "enabled": true }
+}

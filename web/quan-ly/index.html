@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quản lý web Vịnh Bình Yên</title>
+<link rel="icon" href="/assets/img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3F8F6;color:#17353A;font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif}
+[hidden]{display:none!important}
+header{background:#0C3B44;color:#fff}
+.in{max-width:980px;margin:0 auto;padding:0 16px}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+header b{font-weight:600;font-size:18px}
+header button{background:none;border:0;color:#CFE3E1;min-height:44px;font:inherit;cursor:pointer}
+nav{background:#fff;border-bottom:1px solid #C9DAD7;position:sticky;top:0;z-index:2}
+nav .in{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:14px 12px 12px;color:#41595E;text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+nav a[aria-current]{color:#17616A;border-color:#17616A}
+main.in{padding-top:28px;padding-bottom:72px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px}
+h2{font-size:20px;margin:36px 0 6px}
+p{margin:0 0 14px}.dim{color:#41595E}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:5px;border:1px solid #17616A;background:#fff;color:#17616A;font:500 15px 'Be Vietnam Pro',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.main{background:#17616A;color:#fff}.btn.bad{border-color:#A3341F;color:#A3341F}.btn:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #E9B65A;outline-offset:2px}
+.card{background:#fff;border:1px solid #C9DAD7;border-radius:6px;padding:18px;margin-top:14px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px}
+.top strong{font-size:19px}
+.tag{align-self:start;padding:3px 10px;border-radius:4px;font-size:14px;font-weight:600}
+.cho{background:#FBEFD6;color:#7A430A}.coc{background:#D3EAE6;color:#0C5C4C}.huy{background:#E6E9E9;color:#4F5C5D}
+.card p{margin:6px 0 0;overflow-wrap:anywhere}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+label{display:block;font-size:14px;font-weight:500;color:#41595E}
+input,select{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid #8FB3AF;border-radius:5px;background:#fff;color:#17353A;font:400 16px 'Be Vietnam Pro',system-ui,sans-serif}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end}.row .wide{grid-column:1/-1}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;padding:14px 18px;border-radius:6px;background:#0C3B44;color:#fff;z-index:5}#msg.bad{background:#A3341F}
+#login{max-width:420px;margin:0 auto;padding:64px 16px}#login .btn{width:100%;margin-top:16px}
+.warn{padding:12px 16px;border-radius:5px;background:#FBEFD6}
+</style>
+</head>
+<body>
+<div id="login" hidden>
+<h1>Quản lý web</h1><p class="dim">Vịnh Bình Yên Homestay</p>
+<form><input type="text" name="username" autocomplete="username" value="vinhbinhyen" hidden><label>Mật khẩu<input type="password" name="mk" autocomplete="current-password" required></label><button class="btn main">Đăng nhập</button><p id="loginErr" role="alert" style="margin-top:14px;color:#A3341F"></p></form>
+</div>
+<div id="app" hidden>
+<header><div class="in"><b>Quản lý web Vịnh Bình Yên</b><button type="button" id="out">Đăng xuất</button></div></header>
+<nav aria-label="Mục"><div class="in"><a href="#don">Đơn đặt phòng</a><a href="#khoa-ngay">Khóa ngày</a><a href="#ma">Mã giảm giá</a><a href="#lich">Lịch các kênh</a><a href="#cai-dat">Cài đặt</a></div></nav>
+<main class="in" id="view"></main>
+</div>
+<div id="msg" role="status" hidden></div>
+<script>
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s), ROOM = { single: 'Phòng Đơn', vip: 'Phòng VIP', dorm: 'Phòng Dorm' }, STATUS = { cho: 'Chờ xác nhận', coc: 'Đã cọc', huy: 'Đã hủy' };
+const dmy = (d) => d.split('-').reverse().join('/'), vnd = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.') + '₫';
+let D = null, filter = 'cho', timer;
+function el(tag, props = {}, ...kids) {
+	const e = document.createElement(tag);
+	for (const [k, v] of Object.entries(props)) if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v);
+	e.append(...kids.flat().filter((x) => x !== null && x !== undefined && x !== false));
+	return e;
+}
+function say(t, bad) { const m = $('#msg'); m.textContent = t; m.className = bad ? 'bad' : ''; m.hidden = false; clearTimeout(timer); timer = setTimeout(() => { m.hidden = true; }, bad ? 9000 : 4000); }
+async function api(path, body) {
+	const r = await fetch('/api/quan-ly/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
+	const j = await r.json().catch(() => ({ error: 'server' }));
+	if (r.status === 401 && path !== 'vao') { login(); throw new Error('vao'); }
+	if (!r.ok) throw new Error({ server: 'Web đang bận. Chị thử lại sau ít phút.', 'chua-dat': 'Chưa đặt mật khẩu quản lý (MAT_KHAU, từ 10 ký tự) trong Cloudflare.', sai: 'Mật khẩu chưa đúng.', cho: 'Đã thử quá nhiều lần. Chị chờ 15 phút nhé.' }[j.error] || j.error || 'Chưa làm được.');
+	return j;
+}
+async function load() { D = await api('tat-ca'); $('#login').hidden = true; $('#app').hidden = false; draw(); }
+function login() { $('#app').hidden = true; $('#login').hidden = false; $('#login [name=mk]').focus(); }
+async function run(btn, job) { btn.disabled = true; try { await job(); } catch (e) { if (e.message !== 'vao') say(e.message === 'Failed to fetch' ? 'Mất kết nối mạng.' : e.message, true); } btn.disabled = false; }
+
+/* ---------- Đơn ---------- */
+const guestText = (b) => b.lang === 'en'
+	? `Hello ${b.name}, Vinh Binh Yen has received your deposit. Booking ${b.ref}: check-in ${dmy(b.from)} from 14:00, check-out ${dmy(b.to)} before 12:00. Total ${vnd(b.total)}. See you soon!`
+	: `Chào ${b.name}, Vịnh Bình Yên đã nhận tiền cọc và giữ phòng cho bạn. Mã đơn ${b.ref}: ${b.room_name}, nhận phòng ${dmy(b.from)} từ 14:00, trả phòng ${dmy(b.to)} trước 12:00. Tổng ${vnd(b.total)}. Hẹn gặp bạn!`;
+function orders() {
+	const n = (s) => D.don.filter((b) => b.status === s).length, list = D.don.filter((b) => b.status === filter);
+	const act = (b, viec) => (e) => { if (viec === 'huy' && !e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Bấm lần nữa để hủy'; return; } run(e.target, async () => { await api('don', { id: b.id, viec }); say(viec === 'coc' ? 'Đã giữ phòng.' : 'Đã hủy đơn.'); await load(); }); };
+	return [
+		el('h1', {}, 'Đơn đặt phòng'), el('p', { className: 'dim' }, 'Bấm "Đã cọc, giữ phòng" thì web mới khóa ngày.'),
+		el('div', { className: 'acts' }, Object.entries(STATUS).map(([s, t]) => el('button', { className: 'btn' + (filter === s ? ' main' : ''), type: 'button', 'aria-pressed': filter === s, onclick: () => { filter = s; draw(); } }, `${t} (${n(s)})`))),
+		list.length ? list.map((b) => el('article', { className: 'card' },
+			el('div', { className: 'top' }, el('strong', {}, b.name), el('span', { className: 'tag ' + b.status }, STATUS[b.status])),
+			el('p', {}, `${b.room_name} (${D.phong[b.unit]})`), el('p', {}, `${dmy(b.from)} – ${dmy(b.to)}, ${b.nights} đêm, ${b.guests}`),
+			el('p', {}, el('b', {}, vnd(b.total)), `, cọc 50% là ${vnd(b.total / 2)}` + (b.coupon ? `. Mã ${b.coupon} giảm ${vnd(b.discount)}` : '')),
+			el('p', { className: 'dim' }, `${b.ref}. ${b.phone}${b.email ? ', ' + b.email : ''}`), b.note && el('p', {}, 'Yêu cầu: ' + b.note),
+			b.mail === 'loi' && el('p', { className: 'warn' }, 'Email báo đơn này chưa gửi được, nên app Lịch phòng chưa thấy đơn. Web sẽ tự gửi lại.'),
+			b.status === 'coc' && b.guest_mail !== 'ok' && el('p', { className: 'dim' }, 'Khách chưa nhận thư xác nhận. Chị chép tin nhắn bên dưới rồi gửi qua Zalo.'),
+			el('div', { className: 'acts' },
+				b.status !== 'coc' && el('button', { className: 'btn main', type: 'button', onclick: act(b, 'coc') }, 'Đã cọc, giữ phòng'),
+				b.status === 'coc' && el('button', { className: 'btn main', type: 'button', onclick: () => navigator.clipboard.writeText(guestText(b)).then(() => say('Đã chép tin nhắn.'), () => say('Trình duyệt không cho chép.', true)) }, 'Chép tin nhắn xác nhận'),
+				el('a', { className: 'btn', href: 'tel:' + b.phone }, 'Gọi'), el('a', { className: 'btn', target: '_blank', rel: 'noopener', href: 'https://zalo.me/' + b.phone.replace('+', '') }, 'Zalo'), el('a', { className: 'btn', target: '_blank', rel: 'noopener', href: 'https://wa.me/' + b.phone.replace(/^0/, '84').replace('+', '') }, 'WhatsApp'),
+				b.status !== 'huy' && el('button', { className: 'btn bad', type: 'button', onclick: act(b, 'huy') }, 'Hủy đơn')))) : el('p', { className: 'card' }, 'Không có đơn nào ở mục này.'),
+	];
+}
+
+/* ---------- Danh sách sửa được ---------- */
+function editor(path, fields, rows, blank, addLabel, done) {
+	const box = el('div'), add = (r) => {
+		const c = el('div', { className: 'card' }, el('div', { className: 'row' }, fields.map((f) => el('label', { className: f.wide ? 'wide' : '' }, f.label, f.options ? el('select', { name: f.k }, f.options.map(([v, t]) => el('option', { value: v, selected: String(r[f.k]) === String(v) }, t))) : el('input', { name: f.k, type: f.type || 'text', value: r[f.k] ?? '', placeholder: f.hint || '', ...(f.type === 'number' ? { min: 0, inputMode: 'numeric' } : {}) })))),
+			r.uses !== undefined && el('p', { className: 'dim' }, `Đã dùng ${r.uses} lượt.`), el('div', { className: 'acts' }, el('button', { className: 'btn bad', type: 'button', onclick: () => c.remove() }, 'Xóa dòng này')));
+		box.append(c);
+		return c;
+	};
+	rows.forEach(add);
+	return [box, el('div', { className: 'acts' }, el('button', { className: 'btn', type: 'button', onclick: () => add(blank).querySelector('input,select').focus() }, addLabel),
+		el('button', { className: 'btn main', type: 'button', onclick: (e) => run(e.target, async () => {
+			const out = [...box.children].map((c) => Object.fromEntries([...c.querySelectorAll('input,select')].map((i) => [i.name, i.name === 'on' ? Number(i.value) : i.value]))), r = await api(path, { rows: out });
+			await load();
+			say(done && done(r) || (r.n < out.length ? `Đã lưu ${r.n} dòng. ${out.length - r.n} dòng thiếu hoặc sai nên không lưu.` : 'Đã lưu.'), !!r.bad?.length || r.n < out.length);
+		}) }, 'Lưu'))];
+}
+const units = () => [...Object.entries(D.phong), ['can', 'Nguyên căn']];
+const VIEWS = {
+	don: orders,
+	'khoa-ngay': () => [el('h1', {}, 'Khóa ngày bằng tay'), el('p', { className: 'dim' }, 'Dùng khi sửa phòng hoặc khi khách đặt qua điện thoại mà chị chưa ghi vào app Lịch phòng.'),
+		...editor('khoa-ngay', [{ k: 'room', label: 'Phòng', options: units() }, { k: 'from', label: 'Từ ngày', type: 'date' }, { k: 'to', label: 'Đến ngày trả phòng', type: 'date' }, { k: 'note', label: 'Ghi chú' }], D.khoa_ngay, { room: 'don1' }, 'Thêm ngày khóa')],
+	ma: () => [el('h1', {}, 'Mã giảm giá'), el('p', { className: 'dim' }, 'Số lượt để 0 là không giới hạn. Ngày để trống là dùng được mọi lúc.'),
+		...editor('ma', [{ k: 'code', label: 'Mã', hint: 'HE2027' }, { k: 'type', label: 'Kiểu giảm', options: [['percent', 'Phần trăm (%)'], ['amount', 'Số tiền (₫)']] }, { k: 'value', label: 'Giảm bao nhiêu', type: 'number' }, { k: 'from', label: 'Dùng từ ngày', type: 'date' }, { k: 'to', label: 'Đến hết ngày', type: 'date' }, { k: 'min', label: 'Số đêm tối thiểu', type: 'number' }, { k: 'max', label: 'Số lượt', type: 'number' }, { k: 'on', label: 'Trạng thái', options: [[1, 'Bật'], [0, 'Tắt']] }], D.ma, { type: 'percent', min: 1, max: 0, on: 1 }, 'Thêm mã')],
+	lich: () => [el('h1', {}, 'Lịch các kênh'), el('p', { className: 'dim' }, 'Web đọc các lịch này 15 phút một lần, và đọc lại ngay trước khi nhận đơn.'),
+		D.lich.length ? el('p', { className: D.doc.bad.length ? 'warn' : 'dim' }, `Đọc lần gần nhất: ${new Date(D.doc.at * 1000).toLocaleString('vi-VN')}. ` + (D.doc.bad.length ? 'Chưa đọc được: ' + D.doc.bad.join(', ') + '.' : 'Mọi lịch đều đọc được.')) : el('p', { className: 'warn' }, 'Chưa nối lịch nào, nên web chưa biết ngày bận từ Airbnb, Booking.com và Agoda.'),
+		...editor('lich', [{ k: 'url', label: 'Đường dẫn lịch (.ics)', hint: 'https://...', wide: true }, { k: 'room', label: 'Của phòng', options: [['app', 'App Lịch phòng (mọi phòng)'], ...units()] }, { k: 'name', label: 'Ghi chú', hint: 'App Lịch phòng' }], D.lich, { room: 'app' }, 'Thêm lịch', (r) => (r.bad.length ? 'Đã lưu, nhưng chưa đọc được: ' + r.bad.join(', ') : '')),
+		el('h2', {}, 'Lịch của web cho các kênh đọc'), el('p', { className: 'dim' }, 'Dán vào mục nhập lịch của từng kênh để kênh tự đóng ngày khi web có đơn đã cọc. Lịch này không có tên khách.'),
+		D.xuat.map((x) => el('div', { className: 'card top' }, el('strong', { style: 'font-size:16px' }, x.name), el('button', { className: 'btn', type: 'button', onclick: () => navigator.clipboard.writeText(x.url).then(() => say('Đã chép đường dẫn.'), () => say('Trình duyệt không cho chép.', true)) }, 'Chép đường dẫn')))],
+	'cai-dat': () => {
+		const site = el('input', { value: D.turnstile.site, autocomplete: 'off' }), sec = el('input', { type: 'password', autocomplete: 'off', placeholder: D.turnstile.co ? 'Đã lưu. Để trống nếu không đổi' : '' });
+		return [el('h1', {}, 'Cài đặt'), el('h2', {}, 'Email báo đơn'), el('p', { className: 'dim' }, 'Gửi về giangqn2002@gmail.com. App Lịch phòng đọc đơn từ hộp thư này.'),
+			el('button', { className: 'btn main', type: 'button', onclick: (e) => run(e.target, async () => { const r = await api('thu-thu', { ok: 1 }); say(r.ok ? 'Đã gửi thư thử. Chị xem cả mục Thư rác.' : 'Chưa gửi được. Chị kiểm tra mục Email trong Cloudflare.', !r.ok); }) }, 'Gửi một thư thử'),
+			el('h2', {}, 'Xác minh khách là người thật'), el('p', { className: 'dim' }, 'Tạo khóa ở Cloudflare, mục Turnstile. Chưa có khóa thì web dùng câu hỏi chọn hình.'),
+			el('div', { className: 'card' }, el('div', { className: 'row' }, el('label', {}, 'Site Key', site), el('label', {}, 'Secret Key', sec)), el('div', { className: 'acts' }, el('button', { className: 'btn main', type: 'button', onclick: (e) => run(e.target, async () => { await api('turnstile', { site: site.value, secret: sec.value }); await load(); say('Đã lưu.'); }) }, 'Lưu')))];
+	},
+};
+function draw() {
+	const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'don';
+	document.querySelectorAll('nav a').forEach((a) => (a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+	$('#view').replaceChildren(...VIEWS[v]().flat().filter(Boolean));
+}
+addEventListener('hashchange', () => { if (D) { draw(); scrollTo(0, 0); } });
+$('#login form').addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target; $('#loginErr').textContent = ''; try { await api('vao', { mk: f.mk.value }); f.mk.value = ''; await load(); } catch (x) { $('#loginErr').textContent = x.message; } });
+$('#out').addEventListener('click', async () => { await api('ra', { ok: 1 }).catch(() => {}); D = null; login(); });
+load().catch((e) => { if (e.message !== 'vao') { login(); $('#loginErr').textContent = e.message; } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "vinh-binh-yen",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node dung-web.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "marked": "^18.4.5",
+    "sharp": "^0.35.6",
+    "wrangler": "^4.177.0"
+  }
+}
