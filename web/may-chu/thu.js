@@ -29,7 +29,7 @@ const button = (url, label, solid) => `<a href="${esc(url)}" style="display: inl
 export async function mailOwner(env, origin, raw, warnings = []) {
 	const b = view(raw), label = { cho: 'Đơn mới', coc: 'Đã cọc', huy: 'Đã hủy' }[b.status];
 	const [coc, huy] = await Promise.all([actionUrl(env, origin, b, 'coc'), actionUrl(env, origin, b, 'huy')]);
-	const rows = [['Nhận phòng', dmy(b.from) + ', từ 14:00'], ['Trả phòng', dmy(b.to) + ', trước 12:00'], ['Số đêm', String(b.nights)], ['Số khách', b.guests], ['Phòng xếp cho khách', UNITS[b.unit]], ['Email khách', b.email || 'Không có'], ['Yêu cầu đặc biệt', b.note || 'Không có'], ['Giá phòng', vnd(b.subtotal)]];
+	const rows = [['Nhận phòng', dmy(b.from) + ', từ 15:00'], ['Trả phòng', dmy(b.to) + ', trước 11:00'], ['Số đêm', String(b.nights)], ['Số khách', b.guests], ['Phòng xếp cho khách', UNITS[b.unit]], ['Email khách', b.email || 'Không có'], ['Yêu cầu đặc biệt', b.note || 'Không có'], ['Giá phòng', vnd(b.subtotal)]];
 	if (b.coupon) rows.push(['Mã giảm giá ' + b.coupon, '−' + vnd(b.discount)]);
 	rows.push(['Tổng tiền', vnd(b.total), true], ['Cọc 50%', vnd(b.total / 2), true]);
 	const foot = { cho: 'Đơn đang chờ xác nhận, phòng chưa bị khóa. Khi khách đã cọc, chị bấm "Khách đã cọc, giữ phòng" để web khóa ngày.' + (b.email ? ' Trả lời thư này là trả lời thẳng cho khách.' : ''), coc: 'Web đã khóa những ngày này. Chị kiểm tra Airbnb, Booking.com và Agoda đã đóng ngày tương ứng.', huy: 'Đơn đã hủy, web mở lại những ngày này.' }[b.status];
@@ -53,7 +53,7 @@ export async function mailGuest(env, raw) {
 	if (!isEmail(b.email)) return;
 	const en = b.lang === 'en', head = en ? 'Your room at Vinh Binh Yen is confirmed' : 'Vịnh Bình Yên đã giữ phòng cho bạn';
 	const room = en ? { single: 'Single Room (1.6m bed)', vip: `VIP Room, ${b.beds} bed${b.beds === 2 ? 's' : ''}`, dorm: 'Dorm (4 beds, 2 toilets)' }[b.room] : b.room_name;
-	const rows = en ? [['Reference', b.ref], ['Room', room], ['Check-in', dmy(b.from) + ', from 14:00'], ['Check-out', dmy(b.to) + ', before 12:00'], ['Total', vnd(b.total), true]] : [['Mã đơn', b.ref], ['Phòng', room], ['Nhận phòng', dmy(b.from) + ', từ 14:00'], ['Trả phòng', dmy(b.to) + ', trước 12:00'], ['Tổng tiền', vnd(b.total), true]];
+	const rows = en ? [['Reference', b.ref], ['Room', room], ['Check-in', dmy(b.from) + ', from 15:00'], ['Check-out', dmy(b.to) + ', before 11:00'], ['Total', vnd(b.total), true]] : [['Mã đơn', b.ref], ['Phòng', room], ['Nhận phòng', dmy(b.from) + ', từ 15:00'], ['Trả phòng', dmy(b.to) + ', trước 11:00'], ['Tổng tiền', vnd(b.total), true]];
 	const end = en ? `We have received your deposit. Vinh Hoa Hamlet, Song Cau Ward, Dak Lak Province, Vietnam. Call, Zalo or WhatsApp: +84 ${PHONE.slice(1)}.` : `Tụi mình đã nhận tiền cọc. Địa chỉ: Thôn Vịnh Hòa, phường Sông Cầu, tỉnh Đắk Lắk. Gọi, Zalo hoặc WhatsApp: ${PHONE}.`;
 	const html = `<div style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.55; color: #17353A"><div style="padding: 24px 28px; background: #0C3B44; color: #ffffff; font-size: 24px; font-weight: 700; line-height: 1.3">${head}</div><div style="padding: 24px 28px"><table style="width: 100%; border-collapse: collapse">${rows.map((r) => row(...r)).join('')}</table><p style="margin: 20px 0 0">${esc(end)}</p></div></div>`;
 	const ok = await send(env, { to: b.email, subject: `${head} (${b.ref})`, html, text: `${head}\n\n${rows.map((r) => `${r[0]}: ${r[1]}`).join('\n')}\n\n${end}\n`, replyTo: OWNER });

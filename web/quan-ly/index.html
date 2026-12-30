@@ -78,8 +78,8 @@ async function run(btn, job) { btn.disabled = true; try { await job(); } catch (
 
 /* ---------- Đơn ---------- */
 const guestText = (b) => b.lang === 'en'
-	? `Hello ${b.name}, Vinh Binh Yen has received your deposit. Booking ${b.ref}: check-in ${dmy(b.from)} from 14:00, check-out ${dmy(b.to)} before 12:00. Total ${vnd(b.total)}. See you soon!`
-	: `Chào ${b.name}, Vịnh Bình Yên đã nhận tiền cọc và giữ phòng cho bạn. Mã đơn ${b.ref}: ${b.room_name}, nhận phòng ${dmy(b.from)} từ 14:00, trả phòng ${dmy(b.to)} trước 12:00. Tổng ${vnd(b.total)}. Hẹn gặp bạn!`;
+	? `Hello ${b.name}, Vinh Binh Yen has received your deposit. Booking ${b.ref}: check-in ${dmy(b.from)} from 15:00, check-out ${dmy(b.to)} before 11:00. Total ${vnd(b.total)}. See you soon!`
+	: `Chào ${b.name}, Vịnh Bình Yên đã nhận tiền cọc và giữ phòng cho bạn. Mã đơn ${b.ref}: ${b.room_name}, nhận phòng ${dmy(b.from)} từ 15:00, trả phòng ${dmy(b.to)} trước 11:00. Tổng ${vnd(b.total)}. Hẹn gặp bạn!`;
 function orders() {
 	const n = (s) => D.don.filter((b) => b.status === s).length, list = D.don.filter((b) => b.status === filter);
 	const act = (b, viec) => (e) => { if (viec === 'huy' && !e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Bấm lần nữa để hủy'; return; } run(e.target, async () => { await api('don', { id: b.id, viec }); say(viec === 'coc' ? 'Đã giữ phòng.' : 'Đã hủy đơn.'); await load(); }); };
