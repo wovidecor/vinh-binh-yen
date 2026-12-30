@@ -65,12 +65,12 @@ const q = text.toLowerCase();
 const has = (...w) => w.some((x) => q.includes(x));
 let a;
 if (en) {
-if (has('vip', '1 vs 2')) a = 'Our VIP Room (1 room) has 2 setups:\n1 bed (1.8m King): ' + U('vip1', 'day') + '/night, 2 adults and 1 baby under 3\n2 beds: ' + U('vip2', 'day') + '/night, 4 adults and 1 baby under 3';
+if (has('vip', '1 vs 2')) a = 'Our VIP Room (1 room) has 2 setups:\n1 bed (1.6m Queen): ' + U('vip1', 'day') + '/night, 2 adults and 1 baby under 3\n2 beds: ' + U('vip2', 'day') + '/night, 4 adults and 1 baby under 3';
 else if (has('dorm')) a = 'The Dorm Room (4 beds, 2 toilets) is ' + U('dorm', 'day') + '/night (Mon–Thu) and ' + U('dorm', 'end') + ' (weekend) for the whole room.';
 else if (has('scooter', 'rental')) a = 'We offer scooter rentals for $6/day, bicycles for village rides, and airport transfers from Tuy Hoa or Phu Cat.';
 else if (has('single', 'room', 'price', 'rate')) a = 'Single Room: ' + U('single', 'day') + '/night (Mon–Thu), ' + U('single', 'end') + ' (weekend)\nVIP Room: ' + U('vip1', 'day') + ' (1 bed) / ' + U('vip2', 'day') + ' (2 beds)\nDorm (whole room): ' + U('dorm', 'day') + ' (Mon–Thu), ' + U('dorm', 'end') + ' (weekend)';
 else a = 'Thank you for reaching out! Feel free to message us on WhatsApp at ' + CFG.phone.show + ' for direct booking.';
-} else if (has('vip')) a = 'PHÒNG VIP (01 phòng) có 2 tùy chọn:\nBố trí 1 giường (1m8): ' + P('vip1', 'day') + '/đêm, 2 người lớn và 1 em bé dưới 3 tuổi\nBố trí 2 giường: ' + P('vip2', 'day') + '/đêm, tối đa 4 người lớn và 1 em bé dưới 3 tuổi';
+} else if (has('vip')) a = 'PHÒNG VIP (01 phòng) có 2 tùy chọn:\nBố trí 1 giường (1m6): ' + P('vip1', 'day') + '/đêm, 2 người lớn và 1 em bé dưới 3 tuổi\nBố trí 2 giường: ' + P('vip2', 'day') + '/đêm, tối đa 4 người lớn và 1 em bé dưới 3 tuổi';
 else if (has('dorm')) a = 'PHÒNG DORM 4 GIƯỜNG 2 TOILET thuê nguyên phòng: ' + P('dorm', 'day') + '/đêm (T2–T5), ' + P('dorm', 'end') + '/đêm (cuối tuần).';
 else if (has('xe')) a = 'Tụi mình có cho thuê xe máy tay ga giá 150.000₫/ngày, xe đạp dạo làng chài và hỗ trợ đưa đón sân bay Tuy Hòa / Phù Cát.';
 else if (has('đơn', 'giá', 'phòng', 'giường')) a = '3 hạng phòng của tụi mình:\nPhòng Đơn 1m6 (3 phòng): ' + K('single', 'day') + '/đêm (T2–T5), ' + K('single', 'end') + ' (cuối tuần)\nPhòng VIP (01 phòng): ' + K('vip1', 'day') + ' (1 giường) / ' + K('vip2', 'day') + ' (2 giường)\nPhòng Dorm 4 giường 2 toilet: ' + K('dorm', 'day') + '/đêm (T2–T5), ' + K('dorm', 'end') + ' (cuối tuần), nguyên phòng';
@@ -95,7 +95,7 @@ const guessType = s.guests === '4' ? 'vip' : s.guests === '6' ? 'dorm' : 'single
 const faqs = en ? [
 ['What are check-in and check-out times?', 'Check-in is from 15:00 to 22:00 (later arrivals are welcome) and check-out is before 11:00. If the room is ready early, we gladly welcome early check-in at no extra fee.'],
 ['How do booking and cancellation work?', 'Check live dates on this site, then place a 50% deposit to hold your room. Cancel 5 days or more before arrival and your deposit is refunded. Free rescheduling is available up to 5 days prior.'],
-['What is the difference between VIP 1-bed and 2-bed?', 'Both use our spacious VIP Room. The 1-bed setup (1.8m King bed for 2 adults and 1 baby under 3) is ' + U('vip1', 'day') + '/night; the 2-bed setup (up to 4 adults and 1 baby under 3) is ' + U('vip2', 'day') + '/night.'],
+['What is the difference between VIP 1-bed and 2-bed?', 'Both use our spacious VIP Room. The 1-bed setup (1.6m Queen bed for 2 adults and 1 baby under 3) is ' + U('vip1', 'day') + '/night; the 2-bed setup (up to 4 adults and 1 baby under 3) is ' + U('vip2', 'day') + '/night.'],
 ...(CFG.page === 'hoi-dap' ? [
 ['How do I get to Vinh Hoa Beach from Quy Nhon?', 'Vinh Hoa is about 45 km south of Quy Nhon. Take a taxi, hire a car or ride a scooter down highway QL1A, then turn toward Vinh Hoa Beach (about 5.9 km). We can arrange a pick-up.'],
 ['When is the best time to visit Vinh Hoa Beach?', 'February to April is usually dry with calm water. It is sunny and hot until September, and October to December is the rainy season.'],
@@ -109,7 +109,7 @@ const faqs = en ? [
 ] : [
 ['Giờ nhận phòng (Check-in) và trả phòng (Check-out)?', 'Giờ nhận phòng từ 15:00 đến 22:00 (đến muộn hơn vẫn nhận được) và trả phòng trước 11:00. Nếu phòng trống sớm, Vịnh Bình Yên luôn sẵn lòng hỗ trợ bạn nhận phòng sớm mà không tính thêm phí.'],
 ['Đặt phòng và chính sách hủy như thế nào?', 'Bạn kiểm tra ngày trống trực tiếp trên web, sau đó cọc 50% để giữ phòng. Hủy trước ngày đến từ 5 ngày sẽ được hoàn cọc; đổi lịch trước 5 ngày được hỗ trợ miễn phí.'],
-['Phòng VIP 1 giường và 2 giường khác nhau ra sao?', 'Cả hai đều sử dụng cùng không gian Phòng VIP rộng rãi. Nếu bạn chọn bố trí 1 giường King 1m8 (2 người lớn và 1 em bé dưới 3 tuổi) giá là ' + P('vip1', 'day') + '/đêm; nếu bố trí 2 giường (tối đa 4 người lớn và 1 em bé dưới 3 tuổi) giá là ' + P('vip2', 'day') + '/đêm.'],
+['Phòng VIP 1 giường và 2 giường khác nhau ra sao?', 'Cả hai đều sử dụng cùng không gian Phòng VIP rộng rãi. Nếu bạn chọn bố trí 1 giường Queen 1m6 (2 người lớn và 1 em bé dưới 3 tuổi) giá là ' + P('vip1', 'day') + '/đêm; nếu bố trí 2 giường (tối đa 4 người lớn và 1 em bé dưới 3 tuổi) giá là ' + P('vip2', 'day') + '/đêm.'],
 ...(CFG.page === 'hoi-dap' ? [
 ['Ai đón và giao chìa khóa cho khách?', 'Quản gia sẽ đón bạn và giao chìa khóa khi nhận phòng.'],
 ['Khách có tự nấu ăn được không?', 'Được. Chợ ở rất gần, bạn đi chợ rồi về nấu ở bếp chung.'],
