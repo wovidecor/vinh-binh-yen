@@ -1,6 +1,7 @@
 /* Bộ ảnh phòng: bấm ảnh để mở lớn, vuốt, bấm mũi tên hoặc dùng phím trái phải để xem tiếp. */
 ( function () {
-	const box = document.querySelector( '[data-gallery]' );
+	// Trang phòng có sẵn khung xem ảnh. Bài viết thì dựng khung từ chính các ảnh trong bài.
+	const box = document.querySelector( '[data-gallery]' ) || fromPost();
 	if ( ! box ) return;
 	const view = box.querySelector( 'dialog' ), track = view.querySelector( '.vby-track' ), slides = [ ...track.children ],
 		num = view.querySelector( '.vby-count b' ), strip = box.querySelector( '.vby-strip' ), calm = matchMedia( '(prefers-reduced-motion: reduce)' );
@@ -62,13 +63,14 @@
 	} );
 
 	box.querySelectorAll( '[data-open]' ).forEach( b => b.addEventListener( 'click', () => open( +b.dataset.open, b ) ) );
-	const main = document.querySelectorAll( '.gal > img' );
+	const main = strip ? document.querySelectorAll( '.gal > img' ) : box.photos;
 	main.forEach( ( im, i ) => {
 		im.tabIndex = 0; im.setAttribute( 'role', 'button' ); im.classList.add( 'vby-can-open' );
 		im.addEventListener( 'click', () => open( i, im ) );
 		im.addEventListener( 'keydown', e => { if ( e.key === 'Enter' || e.key === ' ' ) { e.preventDefault(); open( i, im ); } } );
 	} );
 
+	if ( ! strip ) return;
 	const rails = box.querySelectorAll( '[data-rail]' );
 	const ends = () => {
 		rails[ 0 ].disabled = strip.scrollLeft < 4;
@@ -78,4 +80,25 @@
 	strip.addEventListener( 'scroll', ends, { passive: true } );
 	addEventListener( 'resize', ends );
 	ends();
+
+	function fromPost() {
+		const photos = [ ...document.querySelectorAll( '.vby-post img' ) ].filter( i => ! i.closest( 'a' ) );
+		if ( ! photos.length ) return null;
+		const en = document.documentElement.lang === 'en', d = document.createElement( 'div' ),
+			btn = ( cls, step, label, path ) => `<button type="button" class="${ cls }"${ step ? ` data-step="${ step }"` : '' } aria-label="${ label }"><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ path }"/></svg></button>`;
+		d.innerHTML = `<dialog class="vby-view" aria-label="${ en ? 'Photos' : 'Ảnh' }"><div class="vby-track" tabindex="-1"></div><p class="vby-count" aria-live="polite"><b>1</b> / ${ photos.length }</p>`
+			+ btn( 'vby-x', 0, en ? 'Close' : 'Đóng', 'M5 5l10 10M15 5L5 15' ) + btn( 'vby-step vby-prev', -1, en ? 'Previous photo' : 'Ảnh trước', 'M12 4l-6 6 6 6' ) + btn( 'vby-step vby-next', 1, en ? 'Next photo' : 'Ảnh sau', 'M8 4l6 6-6 6' ) + '</dialog>';
+		d.className = 'vby-more';
+		photos.forEach( p => {
+			const f = document.createElement( 'figure' ), im = document.createElement( 'img' ), c = document.createElement( 'figcaption' ), own = p.closest( 'figure' ), cap = own && own.querySelector( ':scope > figcaption' );
+			// Bản lớn nhất trong srcset, nếu có.
+			const big = ( p.getAttribute( 'srcset' ) || '' ).split( ',' ).map( s => s.trim().split( /\s+/ ) ).filter( s => s[ 1 ] ).sort( ( a, b ) => parseInt( b[ 1 ] ) - parseInt( a[ 1 ] ) )[ 0 ];
+			im.dataset.src = big ? big[ 0 ] : p.src; im.alt = p.alt; im.draggable = false;
+			c.textContent = cap ? cap.textContent : p.alt;
+			f.append( im, c ); d.querySelector( '.vby-track' ).append( f );
+		} );
+		document.body.append( d );
+		d.photos = photos;
+		return d;
+	}
 }() );

@@ -33,11 +33,13 @@ function vby_post_ready( $id ) {
 function vby_post_img( $id, $style, $class = '' ) {
 	$src = get_the_post_thumbnail_url( $id, 'large' );
 	$alt = $src ? get_post_meta( get_post_thumbnail_id( $id ), '_wp_attachment_image_alt', true ) : get_post_meta( $id, '_vby_img_alt', true );
+	$has = (bool) $src;
 	if ( ! $src ) {
 		$own = get_post_meta( $id, '_vby_img', true );
 		$src = vby_asset( 'img/' . ( $own ? $own : 'beach.jpg' ) );
 	}
-	return '<img loading="lazy" decoding="async"' . ( $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . ' src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '" style="' . esc_attr( $style ) . '">';
+	$set = $has ? wp_get_attachment_image_srcset( get_post_thumbnail_id( $id ), 'large' ) : '';
+	return '<img loading="lazy" decoding="async"' . ( $set ? ' srcset="' . esc_attr( $set ) . '" sizes="(max-width: 720px) 100vw, 600px"' : '' ) . ( $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . ' src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '" style="' . esc_attr( $style ) . '">';
 }
 /** Tiêu đề có liên kết nếu bài đã có nội dung. */
 function vby_post_link( $id ) {

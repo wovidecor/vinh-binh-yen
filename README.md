@@ -48,3 +48,9 @@ Bài viết ở mục Khám phá là bài viết thường của WordPress.
 - Mỗi trang có địa chỉ tiếng Anh riêng: `/en/`, `/en/rooms/`, `/en/vinh-hoa-beach/`... Danh sách, tiêu đề và mô tả hiện trên Google nằm ở `theme/vinh-binh-yen/inc/english.php`.
 - Bài viết có đủ tiêu đề và nội dung tiếng Anh sẽ tự có trang ở `/en/journal/`.
 - Sơ đồ trang để gửi Google Search Console: `/wp-sitemap.xml` (đã gồm các trang tiếng Anh).
+
+## Ảnh trong bài viết
+
+- Tải ảnh gốc lên thẳng trong wp-admin. Web tự thu về cạnh dài 1600px, đổi sang WebP, tạo thêm bản 640px và 960px, rồi bỏ file gốc (`inc/images.php`). Giữ bản gốc ở Google Drive.
+- Chèn nhiều ảnh bằng khối **Thư viện ảnh**. Khách bấm vào ảnh để mở lớn và vuốt qua.
+- Video nên đăng YouTube rồi dán link vào bài.
